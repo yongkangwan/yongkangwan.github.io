@@ -1,523 +1,146 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafa">
+  <meta name="description" content="Yongkang Wan studies artificial intelligence at USTC. His research covers language model reliability, linguistic fairness and medical imaging.">
   <title>Yongkang Wan | Artificial Intelligence Research</title>
-  <meta name="description" content="Yongkang Wan, an artificial intelligence undergraduate at USTC. Research in language model evaluation, linguistic fairness, and medical AI." />
-
-  <style>
-    :root {
-      --bg: #f7f9fc;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --primary: #2563eb;
-      --primary-light: #dbeafe;
-      --card-bg: rgba(255, 255, 255, 0.82);
-      --border: rgba(226, 232, 240, 0.9);
-      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
-      color: var(--text);
-      line-height: 1.7;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.16), transparent 30%),
-        radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.14), transparent 32%),
-        radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.12), transparent 35%),
-        linear-gradient(135deg, #f8fafc 0%, #eef4ff 45%, #f9fafb 100%);
-      min-height: 100vh;
-    }
-
-    a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .container {
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-
-    .navbar {
-      position: sticky;
-      top: 16px;
-      z-index: 10;
-      margin: 16px auto 40px;
-      padding: 12px 18px;
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(16px);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 14px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: #374151;
-    }
-
-    .lang-btn {
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #1f2937;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 14px;
-      transition: all 0.2s ease;
-    }
-
-    .lang-btn:hover {
-      background: #f1f5f9;
-      transform: translateY(-1px);
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.55fr 0.9fr;
-      gap: 32px;
-      align-items: center;
-      padding: 34px;
-      border: 1px solid var(--border);
-      border-radius: 32px;
-      background: var(--card-bg);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(16px);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--primary-light);
-      color: #1d4ed8;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(36px, 5vw, 62px);
-      line-height: 1.08;
-      margin: 0 0 16px;
-      letter-spacing: -1.6px;
-    }
-
-    .hero .subtitle {
-      font-size: 19px;
-      color: var(--muted);
-      margin: 0 0 24px;
-      max-width: 680px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #111827;
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .btn.primary {
-      background: #2563eb;
-      color: white;
-      border-color: #2563eb;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
-      text-decoration: none;
-    }
-
-    .profile-card {
-      border-radius: 28px;
-      padding: 26px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.72));
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .avatar {
-      width: 180px;
-      height: 180px;
-      margin: 8px auto;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 4px solid white;
-      box-shadow: 0 14px 35px rgba(37, 99, 235, 0.20);
-      background: #e5e7eb;
-    }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-
-
-
-    section {
-      scroll-margin-top: 110px;
-      margin-top: 34px;
-      padding: 30px;
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      background: var(--card-bg);
-      box-shadow: 0 16px 42px rgba(15, 23, 42, 0.055);
-      backdrop-filter: blur(16px);
-    }
-
-    .section-title {
-      margin: 0 0 18px;
-      font-size: 28px;
-      letter-spacing: -0.6px;
-    }
-
-    .section-desc {
-      color: var(--muted);
-      margin-top: -8px;
-      margin-bottom: 22px;
-    }
-
-
-
-
-
-    .paper-tag {
-      display: inline-flex;
-      align-items: center;
-      margin: 0 0 12px;
-      padding: 4px 9px;
-      border: 1px solid #ddd6fe;
-      border-radius: 999px;
-      background: #f5f3ff;
-      color: #6d4ac1;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      line-height: 1.4;
-    }
-
-    .timeline-item .paper-tag {
-      margin: 0 0 8px;
-    }
-
-
-
-
-    .timeline {
-      display: grid;
-      gap: 16px;
-    }
-
-    .timeline-item {
-      padding: 18px 20px;
-      border-left: 4px solid var(--primary);
-      border-radius: 16px;
-      background: rgba(255,255,255,0.68);
-      border-top: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .timeline-item h3 {
-      margin: 0 0 6px;
-      font-size: 18px;
-    }
-
-    .timeline-item p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .meta {
-      display: block;
-      margin-bottom: 8px;
-      color: #475569;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .timeline-item .research-result { margin-top: 12px; }
-    .timeline-item .paper-reference { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 14px; }
-    .paper-reference span { color: #475569; font-weight: 600; }
-    .paper-reference cite { font-style: normal; }
-    .repository-link { margin-top: 14px; }
-    a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      padding: 34px 0 46px;
-    }
-
-    @media (max-width: 860px) {
-      .navbar {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 26px;
-      }
-
-
-      section {
-        padding: 24px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./home.js" defer></script>
 </head>
-
-<body>
-  <div class="container">
-    <nav class="navbar">
-      <div class="brand">Yongkang Wan</div>
-
-      <div class="nav-links">
-        <a href="#about" data-i18n="navAbout">About</a>
-        <a href="#education" data-i18n="navEducation">Education & Honors</a>
-        <a href="#research" data-i18n="navResearch">Research</a>
-        <a href="#contact" data-i18n="navContact">Contact</a>
-        <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">中文</button>
+<body id="top">
+  <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
+  <header class="mast">
+    <div class="navbar wrap">
+      <a class="brand" href="#top"><img src="./ustc.png" alt="" width="35" height="35"><span data-zh="万永康">Yongkang Wan</span></a>
+      <nav id="navigation" aria-label="Navigation" data-zh-label="主导航">
+        <a href="#research" data-zh="研究方向">Research</a>
+        <a href="#news" data-zh="近况">News</a>
+        <a href="#publications" data-zh="论文">Papers</a>
+        <a href="#experience" data-zh="经历">Experience</a>
+        <a href="#contact" data-zh="联系">Contact</a>
+      </nav>
+      <div class="controls">
+        <button class="language" id="langBtn" type="button" lang="zh-CN" aria-label="切换到中文">中文</button>
+        <button class="menu" id="menuBtn" type="button" aria-label="Navigation menu" data-zh-label="导航菜单" aria-expanded="false" aria-controls="navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
       </div>
-    </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" id="about" aria-labelledby="name">
+      <div class="bio">
+        <p class="kicker" data-zh="本科生　/　中国科学技术大学">Undergraduate &nbsp;/&nbsp; University of Science and Technology of China</p>
+        <h1 id="name" data-zh="万永康">Yongkang Wan</h1>
+        <p class="lead"><span data-zh="我在">I study artificial intelligence at the </span><a class="inline-link" href="https://www.ustc.edu.cn/" data-zh="中国科学技术大学">University of Science and Technology of China</a><span data-zh="攻读本科，关注语言模型的可靠性与公平性。"> (USTC). My research focuses on the reliability and fairness of language models.</span></p>
+        <p class="sub" data-zh="我研究语言模型在中医药任务中能否给出有事实依据的推理，也关注英语写作风格如何影响科研诚信工具对论文的判断。">I study how well language models reason about traditional Chinese medicine and how English writing style influences the tools used to screen scientific papers.</p>
+        <p class="sub" data-zh="此前，我参与了医学图像生成与医疗数据统计分析。">My earlier work spans medical image generation and statistical analysis of medical data.</p>
+      </div>
+      <img class="portrait" src="./profile.jpg" alt="Yongkang Wan" data-zh-alt="万永康" width="695" height="719" fetchpriority="high">
+      <div class="profile-links">
+          <a href="mailto:wyk09160258@mail.ustc.edu.cn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span data-zh="邮箱">Email</span></a>
+          <a href="https://github.com/yongkangwan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 21v-3.1c-3.3.8-4-1.4-4-1.4-.5-1.2-1.2-1.6-1.2-1.6m13 6.1v-3.3c0-.9-.3-1.5-.8-1.9 2.8-.3 5.7-1.4 5.7-6.1 0-1.3-.5-2.4-1.3-3.3.1-.4.6-1.7-.2-3.4 0 0-1.1-.3-3.6 1.3a12 12 0 0 0-6.6 0C6.7 2.7 5.6 3 5.6 3c-.8 1.7-.3 3-.2 3.4A4.8 4.8 0 0 0 4 9.7c0 4.7 2.9 5.8 5.7 6.1-.5.4-.8 1-.8 1.9"/></svg>GitHub</a>
+      </div>
+    </section>
 
-    <header class="hero">
+    <section class="section" id="research" aria-labelledby="research-heading">
+      <div class="section-head"><span class="section-index" aria-hidden="true">01</span><h2 id="research-heading" data-zh="研究方向">Research</h2></div>
+      <div class="themes">
+        <article class="theme">
+          <span class="numeral" aria-hidden="true">i.</span>
+          <h3 data-zh="医学语言模型推理">Medical LLM Reasoning</h3>
+          <p data-zh="评估模型在中医药任务中的推理与事实准确性，探索检索能否减少缺乏依据的回答。">Evaluating reasoning and factual accuracy in traditional Chinese medicine, and exploring whether retrieval can reduce unsupported answers.</p>
+          <a class="resource" href="#tcm" data-zh="中医药评测项目">TCM evaluation project</a>
+        </article>
+        <article class="theme">
+          <span class="numeral" aria-hidden="true">ii.</span>
+          <h3 data-zh="语言公平性">Linguistic Fairness</h3>
+          <p data-zh="当论文的科学内容相同时，研究英语写作风格的变化是否会影响科研诚信筛查工具的判断。">Auditing how research-integrity tools respond to changes in English writing style when the scientific content stays the same.</p>
+          <a class="resource" href="#publications">NeurIPS ’26</a>
+        </article>
+        <article class="theme">
+          <span class="numeral" aria-hidden="true">iii.</span>
+          <h3 data-zh="医学影像与数据分析">Medical Imaging &amp; Data Analysis</h3>
+          <p data-zh="用生成模型进行癌症图像翻译，并分析脑区体积与各向异性分数之间的关系。">Using generative models for cancer image translation and studying how brain region volumes relate to fractional anisotropy.</p>
+          <a class="resource" href="#imaging" data-zh="医学影像项目">Medical imaging project</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="news" aria-labelledby="news-heading">
+      <div class="section-head"><span class="section-index" aria-hidden="true">02</span><h2 id="news-heading" data-zh="近况">News</h2></div>
+      <ul class="news">
+        <li><span class="date" data-zh="2026 年">2026</span><p><a class="inline-link" href="#publications" data-zh="我们关于语言公平性审计的立场论文">Our position paper on linguistic fairness audits</a><span data-zh="入选 NeurIPS 2026 立场论文赛道。"> was accepted to the NeurIPS 2026 Position Paper Track.</span></p></li>
+        <li><span class="date" data-zh="2026 年初">Early 2026</span><p data-zh="在中国科学技术大学担任科研助理，开始评测大语言模型在中医药任务中的推理能力。">Began evaluating language model reasoning in traditional Chinese medicine as a research assistant at USTC.</p></li>
+        <li><span class="date" data-zh="2024 年">2024</span><p data-zh="获中国科学技术大学优秀学生金奖。">Received the USTC Outstanding Student Gold Award.</p></li>
+      </ul>
+    </section>
+
+    <section class="section" id="publications" aria-labelledby="papers-heading">
+      <div class="section-head"><span class="section-index" aria-hidden="true">03</span><h2 id="papers-heading" data-zh="代表论文">Selected Papers</h2></div>
+      <article class="paper" id="fairness">
+        <div class="venue">NeurIPS 2026<small data-zh="立场论文">Position Paper</small></div>
+        <div>
+          <h3 lang="en"><a href="https://openreview.net/forum?id=uqhofRLsrB">Text-Based AI Tools for Research Integrity Must Be Audited on Linguistic Fairness Before Deployment</a></h3>
+          <p class="authors" lang="en">Shuai Shao, <span class="author">Yongkang Wan</span>, Daoyin Dang, Lanyun Zhu, Di Yang, Yutong Bai, Yan WANG, Jiangtao Wang</p>
+          <p class="role" data-zh="万永康为共同第一作者">Yongkang Wan · Co-first author</p>
+          <div class="paper-links"><a class="resource" href="https://openreview.net/forum?id=uqhofRLsrB">OpenReview</a><a class="resource" href="https://github.com/yongkangwan/Discussion-on-Fairness-in-AI-Tools" data-zh="代码与数据">Code &amp; data</a></div>
+          <details><summary data-zh="研究摘要与结果">Summary and findings</summary>
+            <p data-zh="我们结合真实论文分组审计与保留原意的改写实验，考察英语写作风格如何影响 BERT 论文工厂检测器的判断。">We audit a BERT-based paper-mill detector using published papers and controlled rewrites that preserve their scientific content.</p>
+            <p data-zh="在高影响力期刊正常发表的论文中，检测器给非英语母语组和英语母语组的平均论文工厂预测概率分别为 42.0% 和 3.0%，相差约 14 倍。">Among legitimate papers in high-impact journals, the detector assigned a mean paper-mill probability of 42.0% to the non-native-English group and 3.0% to the native-English group, a roughly fourteenfold difference.</p>
+            <p data-zh="论文提出四项部署前审计要求：开源与可复现、训练数据透明与公平性披露、独立公平性评估，以及可解释性验证。">We propose four requirements before deployment: open source and reproducibility, training-data transparency and fairness disclosure, independent fairness evaluation, and interpretability verification.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="section-head"><span class="section-index" aria-hidden="true">04</span><h2 id="experience-heading" data-zh="经历">Experience</h2></div>
+      <div class="experience-columns">
       <div>
-        <div class="eyebrow" data-i18n="eyebrow">Academic Profile</div>
-        <h1 data-i18n="heroTitle">Yongkang Wan</h1>
-        <p class="subtitle" data-i18n="heroSubtitle">Undergraduate in Artificial Intelligence at the University of Science and Technology of China (USTC).</p>
-
-        <div class="hero-actions">
-          <a class="btn primary" href="#research" data-i18n="viewResearch">View Research</a>
-          <a class="btn" href="https://github.com/yongkangwan" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="btn" href="#contact" data-i18n="contactMe">Contact Me</a>
-        </div>
+      <h3 class="subhead" id="education" data-zh="教育与荣誉">Education &amp; Honors</h3>
+      <div class="entry">
+        <div><h3 data-zh="中国科学技术大学">University of Science and Technology of China</h3>
+        <p data-zh="人工智能专业理学学士（在读） · 中国合肥">B.S. in Artificial Intelligence · Hefei, China</p>
+        <p data-zh="GPA：3.73 / 4.3 · 专业排名：17 / 86">GPA: 3.73 / 4.3 · Major rank: 17 / 86</p></div>
+        <span class="date" data-zh="2023 年 9 月 – 预计 2027 年 6 月">Sep 2023 – Jun 2027 (expected)</span>
       </div>
-
-      <aside class="profile-card">
-        <div class="avatar">
-          <img src="profile.jpg" alt="Yongkang Wan">
-        </div>
-      </aside>
-    </header>
-
-    <section id="about">
-      <h2 class="section-title" data-i18n="aboutTitle">About Me</h2>
-      <p class="section-desc" data-i18n="aboutText">I study the reliability and fairness of language models, with a focus on reasoning and factual accuracy in medical tasks and the effects of English writing style on research-integrity tools. My earlier work includes medical image generation and medical data analysis.</p>
-    </section>
-
-    <section id="education">
-      <h2 class="section-title" data-i18n="educationTitle">Education & Honors</h2>
-
-      <div class="timeline">
-        <div class="timeline-item">
-          <h3 data-i18n="eduSchool">University of Science and Technology of China (USTC)</h3>
-          <span class="meta" data-i18n="eduMeta">B.S. in Artificial Intelligence | Sep. 2023 – Expected Jun. 2027 | Hefei, China</span>
-          <p data-i18n="eduText">GPA: 3.73 / 4.3 · Major rank: 17 / 86.</p>
-        </div>
-
-        <div class="timeline-item">
-          <h3 data-i18n="awardTitle">USTC Outstanding Student Gold Award</h3>
-          <span class="meta" data-i18n="awardMeta">2024</span>
-        </div>
+      <div class="entry"><div><h3 data-zh="中国科学技术大学优秀学生金奖">USTC Outstanding Student Gold Award</h3></div><span class="date" data-zh="2024 年">2024</span></div>
+      </div>
+      <div>
+      <h3 class="subhead" data-zh="科研经历">Research Experience</h3>
+      <article class="entry" id="tcm">
+        <div><h3 data-zh="大语言模型的中医药推理能力评测">Evaluating LLM Reasoning in Traditional Chinese Medicine</h3>
+          <p data-zh="科研助理 · 中国科学技术大学">Research Assistant · USTC</p>
+          <p data-zh="评测回答的推理过程与事实准确性，探索领域评测框架及检索增强生成（RAG）方法。">Evaluating reasoning and factual accuracy in model answers and exploring domain-specific evaluation frameworks and retrieval-augmented generation (RAG).</p></div>
+        <span class="date" data-zh="2026 年初 – 至今">Early 2026 – Present</span>
+      </article>
+      <article class="entry">
+        <div><h3><a class="inline-link" href="#fairness" data-zh="科研诚信 AI 的语言公平性审计">Auditing Linguistic Fairness in AI for Research Integrity</a></h3>
+        <p data-zh="共同第一作者 · 中国科学技术大学">Co-first Author · USTC</p></div>
+        <span class="date" data-zh="2026 年 1 月 – 3 月">Jan – Mar 2026</span>
+      </article>
+      <article class="entry" id="imaging">
+        <div><h3 data-zh="医学图像生成与统计分析">Medical Image Generation and Statistical Analysis</h3>
+        <p data-zh="核心开发者 · 中国科学技术大学">Core Developer · USTC</p>
+        <p data-zh="搭建并训练 pix2pix 生成对抗网络，用于癌症图像翻译。清洗与分析医学数据，研究脑区体积与各向异性分数（FA）的相关性。">Built and trained a pix2pix GAN for cancer image translation. Cleaned and analyzed medical data to study correlations between brain region volume and fractional anisotropy (FA).</p></div>
+        <span class="date" data-zh="2025 年 7 月 – 9 月">Jul – Sep 2025</span>
+      </article>
+      </div>
       </div>
     </section>
-
-    <section id="research">
-      <h2 class="section-title" data-i18n="researchTitle">Research Experience</h2>
-
-      <div class="timeline">
-        <div class="timeline-item">
-          <h3 data-i18n="exp1Title">Evaluating LLM Reasoning in Traditional Chinese Medicine</h3>
-          <span class="meta" data-i18n="exp1Meta">Research Assistant | USTC | Early 2026 – Present</span>
-          <p data-i18n="exp1Text">Evaluating reasoning and factual accuracy in Traditional Chinese Medicine tasks. Exploring domain-specific evaluation frameworks and retrieval-augmented generation (RAG) to reduce unsupported model responses.</p>
-        </div>
-
-        <div class="timeline-item">
-          <h3 data-i18n="exp2Title">Auditing Linguistic Fairness in AI for Research Integrity</h3>
-          <span class="paper-tag" data-i18n="publicationTag">NeurIPS 2026 · Position Paper</span>
-          <span class="meta" data-i18n="exp2Meta">Co-first Author | USTC | Jan. – Mar. 2026</span>
-          <p data-i18n="exp2Text">Argues for mandatory linguistic-fairness audits before text-based AI tools are deployed for research-integrity screening. A case study of a BERT-based paper-mill detector combines a real-world linguistic-group audit with controlled, content-preserving rewriting experiments to examine how English writing style affects model decisions.</p>
-          <p class="research-result" data-i18n="exp2Results">Among legitimate papers from high-impact journals, the mean predicted paper-mill probability was 42.0% for the non-native-English group and 3.0% for the native-English group—an approximately 14-fold difference. The paper proposes four audit requirements: open source and reproducibility, training-data transparency and fairness disclosure, independent fairness evaluation, and interpretability verification.</p>
-          <p class="paper-reference"><span data-i18n="paperLabel">Related manuscript</span><br /><cite data-i18n="paperTitle">Text-Based AI Tools for Research Integrity Must Be Audited on Linguistic Fairness Before Deployment</cite></p>
-          <a class="btn repository-link" href="https://github.com/yongkangwan/Discussion-on-Fairness-in-AI-Tools" target="_blank" rel="noopener noreferrer" data-i18n="exp2Repository">GitHub Repository ↗</a>
-        </div>
-
-        <div class="timeline-item">
-          <h3 data-i18n="exp3Title">Medical Image Generation and Statistical Analysis</h3>
-          <span class="meta" data-i18n="exp3Meta">Core Developer | USTC | Jul. – Sep. 2025</span>
-          <p data-i18n="exp3Text">Built and trained a pix2pix GAN for cancer image translation. Cleaned and analyzed medical data to study correlations between brain region volume and fractional anisotropy (FA).</p>
-        </div>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <p class="foot-label" data-zh="联系我">Say hello</p>
+      <a class="contact-email" href="mailto:wyk09160258@mail.ustc.edu.cn">wyk09160258@mail.ustc.edu.cn</a>
+      <div class="footer-bottom">
+        <span data-zh="© 2026 万永康">© 2026 Yongkang Wan</span><span class="location" data-zh="中国 · 合肥">Hefei, China</span>
+        <a href="https://github.com/yongkangwan">GitHub</a><a href="#top" data-zh="回到顶部">Back to top</a>
       </div>
-    </section>
-
-    <section id="contact">
-      <h2 class="section-title" data-i18n="contactTitle">Contact</h2>
-      <p>
-        <span data-i18n="emailLabel">Email</span>: <a href="mailto:wyk09160258@mail.ustc.edu.cn">wyk09160258@mail.ustc.edu.cn</a><br />
-        GitHub: <a href="https://github.com/yongkangwan" target="_blank" rel="noopener noreferrer">@yongkangwan</a><br />
-        <span data-i18n="locationLabel">Location</span>: <span data-i18n="location">Hefei, China</span>
-      </p>
-    </section>
-
-    <footer>
-      © 2026 Yongkang Wan
-    </footer>
-  </div>
-
-  <script>
-    let currentLang = "en";
-
-    const content = {
-  "zh": {
-    "navAbout": "关于我",
-    "navEducation": "教育与荣誉",
-    "navResearch": "科研经历",
-    "navContact": "联系方式",
-    "eyebrow": "学术主页",
-    "heroTitle": "万永康",
-    "heroSubtitle": "中国科学技术大学人工智能专业本科生。",
-    "viewResearch": "查看科研经历",
-    "contactMe": "联系我",
-    "aboutTitle": "关于我",
-    "aboutText": "我关注语言模型的可靠性与公平性，研究如何评估医学任务中的推理与事实准确性，以及英语写作风格对科研诚信检测工具的影响。此前也参与医学图像生成与医疗数据分析。",
-    "educationTitle": "教育与荣誉",
-    "eduSchool": "中国科学技术大学（USTC）",
-    "eduMeta": "理学学士，人工智能专业｜2023 年 9 月 – 预计 2027 年 6 月｜合肥，中国",
-    "eduText": "GPA：3.73 / 4.3；专业排名：17 / 86。",
-    "awardTitle": "中国科学技术大学优秀学生金奖",
-    "awardMeta": "2024 年",
-    "researchTitle": "科研经历",
-    "publicationTag": "NeurIPS 2026 · Position Paper",
-    "exp2Repository": "GitHub 仓库 ↗",
-    "exp1Title": "大语言模型的中医药推理能力评测",
-    "exp1Meta": "科研助理｜USTC｜2026 年初 – 至今",
-    "exp1Text": "评估大语言模型在中医药任务中的推理能力与事实准确性，探索领域评测框架及检索增强生成（RAG）方法，以减少模型生成缺乏事实依据的回答。",
-    "exp2Title": "科研诚信 AI 的语言公平性审计",
-    "exp2Meta": "共同第一作者｜USTC｜2026 年 1 月 – 3 月",
-    "exp2Text": "主张用于科研诚信筛查的文本型 AI 工具在部署前必须接受语言公平性审计。以 BERT 论文工厂检测器为案例，结合真实论文分组评估与内容保持不变的受控改写实验，分析英语写作风格对模型判断的影响。",
-    "exp3Title": "医学图像生成与统计分析",
-    "exp3Meta": "核心开发者｜USTC｜2025 年 7 月 – 9 月",
-    "exp3Text": "搭建并训练 pix2pix 生成对抗网络，探索癌症图像翻译；清洗与分析医学数据，研究脑区体积与各向异性分数（FA）的相关性。",
-    "contactTitle": "联系方式",
-    "exp2Results": "对高影响力期刊正常发表论文的审计显示，非英语母语组与英语母语组的平均论文工厂预测概率分别为 42.0% 和 3.0%，相差约 14 倍。论文提出开源与可复现、训练数据透明与公平性披露、独立公平性评估及可解释性验证四项审计要求。",
-    "paperLabel": "相关论文",
-    "emailLabel": "邮箱",
-    "locationLabel": "所在地",
-    "location": "中国 · 合肥",
-    "paperTitle": "Text-Based AI Tools for Research Integrity Must Be Audited on Linguistic Fairness Before Deployment"
-  },
-  "en": {
-    "navAbout": "About",
-    "navEducation": "Education & Honors",
-    "navResearch": "Research",
-    "navContact": "Contact",
-    "eyebrow": "Academic Profile",
-    "heroTitle": "Yongkang Wan",
-    "heroSubtitle": "Undergraduate in Artificial Intelligence at the University of Science and Technology of China (USTC).",
-    "viewResearch": "View Research",
-    "contactMe": "Contact Me",
-    "aboutTitle": "About Me",
-    "aboutText": "I study the reliability and fairness of language models, with a focus on reasoning and factual accuracy in medical tasks and the effects of English writing style on research-integrity tools. My earlier work includes medical image generation and medical data analysis.",
-    "educationTitle": "Education & Honors",
-    "eduSchool": "University of Science and Technology of China (USTC)",
-    "eduMeta": "B.S. in Artificial Intelligence | Sep. 2023 – Expected Jun. 2027 | Hefei, China",
-    "eduText": "GPA: 3.73 / 4.3 · Major rank: 17 / 86.",
-    "awardTitle": "USTC Outstanding Student Gold Award",
-    "awardMeta": "2024",
-    "researchTitle": "Research Experience",
-    "publicationTag": "NeurIPS 2026 · Position Paper",
-    "exp2Repository": "GitHub Repository ↗",
-    "exp1Title": "Evaluating LLM Reasoning in Traditional Chinese Medicine",
-    "exp1Meta": "Research Assistant | USTC | Early 2026 – Present",
-    "exp1Text": "Evaluating reasoning and factual accuracy in Traditional Chinese Medicine tasks. Exploring domain-specific evaluation frameworks and retrieval-augmented generation (RAG) to reduce unsupported model responses.",
-    "exp2Title": "Auditing Linguistic Fairness in AI for Research Integrity",
-    "exp2Meta": "Co-first Author | USTC | Jan. – Mar. 2026",
-    "exp2Text": "Argues for mandatory linguistic-fairness audits before text-based AI tools are deployed for research-integrity screening. A case study of a BERT-based paper-mill detector combines a real-world linguistic-group audit with controlled, content-preserving rewriting experiments to examine how English writing style affects model decisions.",
-    "exp3Title": "Medical Image Generation and Statistical Analysis",
-    "exp3Meta": "Core Developer | USTC | Jul. – Sep. 2025",
-    "exp3Text": "Built and trained a pix2pix GAN for cancer image translation. Cleaned and analyzed medical data to study correlations between brain region volume and fractional anisotropy (FA).",
-    "contactTitle": "Contact",
-    "exp2Results": "Among legitimate papers from high-impact journals, the mean predicted paper-mill probability was 42.0% for the non-native-English group and 3.0% for the native-English group—an approximately 14-fold difference. The paper proposes four audit requirements: open source and reproducibility, training-data transparency and fairness disclosure, independent fairness evaluation, and interpretability verification.",
-    "paperLabel": "Related manuscript",
-    "emailLabel": "Email",
-    "locationLabel": "Location",
-    "location": "Hefei, China",
-    "paperTitle": "Text-Based AI Tools for Research Integrity Must Be Audited on Linguistic Fairness Before Deployment"
-  }
-};
-
-    function setLanguage(lang) {
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        el.innerText = content[lang][key];
-      });
-
-
-      document.getElementById("langBtn").innerText = lang === "zh" ? "English" : "中文";
-      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-      currentLang = lang;
-    }
-
-    function toggleLanguage() {
-      setLanguage(currentLang === "zh" ? "en" : "zh");
-    }
-
-    setLanguage("en");
-  </script>
+    </div>
+  </footer>
 </body>
 </html>
