@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafafa">
-  <meta name="description" content="Yongkang Wan studies artificial intelligence at USTC. His research covers language model reliability, linguistic fairness and medical imaging.">
+  <meta name="description" content="Yongkang Wan is an AI undergraduate and incoming master’s student at USTC. His research interests include on-policy distillation, automated research and linguistic fairness.">
   <title>Yongkang Wan | Artificial Intelligence Research</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./home.js" defer></script>
@@ -32,11 +32,10 @@
   <main id="main" class="wrap">
     <section class="hero" id="about" aria-labelledby="name">
       <div class="bio">
-        <p class="kicker" data-zh="本科生　/　中国科学技术大学">Undergraduate &nbsp;/&nbsp; University of Science and Technology of China</p>
+        <p class="kicker" data-zh="中国科学技术大学　/　人工智能专业本科生">Artificial Intelligence Undergraduate &nbsp;/&nbsp; USTC</p>
         <h1 id="name" data-zh="万永康">Yongkang Wan</h1>
-        <p class="lead"><span data-zh="我在">I study artificial intelligence at the </span><a class="inline-link" href="https://www.ustc.edu.cn/" data-zh="中国科学技术大学">University of Science and Technology of China</a><span data-zh="攻读本科，关注语言模型的可靠性与公平性。"> (USTC). My research focuses on the reliability and fairness of language models.</span></p>
-        <p class="sub" data-zh="我研究语言模型在中医药任务中能否给出有事实依据的推理，也关注英语写作风格如何影响科研诚信工具对论文的判断。">I study how well language models reason about traditional Chinese medicine and how English writing style influences the tools used to screen scientific papers.</p>
-        <p class="sub" data-zh="此前，我参与了医学图像生成与医疗数据统计分析。">My earlier work spans medical image generation and statistical analysis of medical data.</p>
+        <p class="lead" data-zh="我研究大语言模型后训练与自动科研，关注模型如何利用教师反馈改进推理，以及科研智能体如何根据实验结果修正假设。">My research focuses on language model post-training and automated research. I study how teacher feedback improves reasoning and how research agents use experimental results to revise hypotheses.</p>
+        <p class="sub"><span data-zh="我已保研至">I’m an incoming master’s student at the </span><a class="inline-link" href="https://www.ustc.edu.cn/" data-zh="中国科学技术大学">University of Science and Technology of China</a><span data-zh=""> (USTC). I’ll join the </span><a class="inline-link" href="https://saids.ustc.edu.cn/" data-zh="人工智能与数据科学学院">School of Artificial Intelligence and Data Science</a><span data-zh="，将在"> and conduct research in the </span><a class="inline-link" href="https://data-science.ustc.edu.cn/" data-zh="数据科学实验室">Lab for Data Science (LDS)</a><span data-zh="攻读硕士学位，师从"> with </span><a class="inline-link" href="https://joyhuyy1412.github.io/" data-zh="胡心亭教授">Prof. Xinting Hu</a><span data-zh="。">.</span></p>
       </div>
       <img class="portrait" src="./profile.jpg" alt="Yongkang Wan" data-zh-alt="万永康" width="695" height="719" fetchpriority="high">
       <div class="profile-links">
@@ -46,25 +45,25 @@
     </section>
 
     <section class="section" id="research" aria-labelledby="research-heading">
-      <div class="section-head"><span class="section-index" aria-hidden="true">01</span><h2 id="research-heading" data-zh="研究方向">Research</h2></div>
+      <div class="section-head"><span class="section-index" aria-hidden="true">01</span><h2 id="research-heading" data-zh="研究兴趣">Research Interests</h2></div>
       <div class="themes">
         <article class="theme">
           <span class="numeral" aria-hidden="true">i.</span>
-          <h3 data-zh="医学语言模型推理">Medical LLM Reasoning</h3>
-          <p data-zh="评估模型在中医药任务中的推理与事实准确性，探索检索能否减少缺乏依据的回答。">Evaluating reasoning and factual accuracy in traditional Chinese medicine, and exploring whether retrieval can reduce unsupported answers.</p>
-          <a class="resource" href="#tcm" data-zh="中医药评测项目">TCM evaluation project</a>
+          <h3 data-zh="On-Policy 蒸馏（OPD）">On-Policy Distillation (OPD)</h3>
+          <p data-zh="在学生模型自己生成的推理过程中，哪些 token 最值得教师指导？我关注如何用有限的监督信号改善数学推理和多步决策。">Which tokens in a student model’s own reasoning benefit most from teacher feedback? I study how to use limited supervision to improve mathematical reasoning and sequential decision-making.</p>
+          <a class="resource" href="#opd" data-zh="数学推理与智能体训练">Math and agent training</a>
         </article>
         <article class="theme">
           <span class="numeral" aria-hidden="true">ii.</span>
-          <h3 data-zh="语言公平性">Linguistic Fairness</h3>
-          <p data-zh="当论文的科学内容相同时，研究英语写作风格的变化是否会影响科研诚信筛查工具的判断。">Auditing how research-integrity tools respond to changes in English writing style when the scientific content stays the same.</p>
-          <a class="resource" href="#publications">NeurIPS ’26</a>
+          <h3 data-zh="自动科研">Automated Research</h3>
+          <p data-zh="当两种假设都能解释同一现象时，科研智能体能否设计实验区分它们？如果算力有限，它应该先做哪个实验？">When two hypotheses explain the same observation, can a research agent design an experiment to tell them apart? With limited compute, which experiment should it run first?</p>
+          <a class="resource" href="#auto-research" data-zh="科研智能体评测">Evaluating research agents</a>
         </article>
         <article class="theme">
           <span class="numeral" aria-hidden="true">iii.</span>
-          <h3 data-zh="医学影像与数据分析">Medical Imaging &amp; Data Analysis</h3>
-          <p data-zh="用生成模型进行癌症图像翻译，并分析脑区体积与各向异性分数之间的关系。">Using generative models for cancer image translation and studying how brain region volumes relate to fractional anisotropy.</p>
-          <a class="resource" href="#imaging" data-zh="医学影像项目">Medical imaging project</a>
+          <h3 data-zh="语言公平性">Linguistic Fairness</h3>
+          <p data-zh="保持论文的科学内容不变，只改变英语写作风格，科研诚信筛查工具会得出不同的结论吗？我用对照改写实验检验这种偏差。">Can a change in English writing style cause a paper to be flagged by a research integrity tool? I test for this bias using controlled rewrites that preserve the scientific content.</p>
+          <a class="resource" href="#publications" data-zh="NeurIPS 2026 立场论文">NeurIPS 2026 position paper</a>
         </article>
       </div>
     </section>
@@ -72,6 +71,7 @@
     <section class="section" id="news" aria-labelledby="news-heading">
       <div class="section-head"><span class="section-index" aria-hidden="true">02</span><h2 id="news-heading" data-zh="近况">News</h2></div>
       <ul class="news">
+        <li><span class="date" data-zh="2026 年">2026</span><p><span data-zh="我已获中国科学技术大学硕士推免录取，将加入">I’ve been admitted to USTC for my master’s studies and will join the </span><a class="inline-link" href="https://data-science.ustc.edu.cn/" data-zh="数据科学实验室">Lab for Data Science</a><span data-zh="。">.</span></p></li>
         <li><span class="date" data-zh="2026 年">2026</span><p><a class="inline-link" href="#publications" data-zh="我们关于语言公平性审计的立场论文">Our position paper on linguistic fairness audits</a><span data-zh="入选 NeurIPS 2026 立场论文赛道。"> was accepted to the NeurIPS 2026 Position Paper Track.</span></p></li>
         <li><span class="date" data-zh="2026 年初">Early 2026</span><p data-zh="在中国科学技术大学担任科研助理，开始评测大语言模型在中医药任务中的推理能力。">Began evaluating language model reasoning in traditional Chinese medicine as a research assistant at USTC.</p></li>
         <li><span class="date" data-zh="2024 年">2024</span><p data-zh="获中国科学技术大学优秀学生金奖。">Received the USTC Outstanding Student Gold Award.</p></li>
@@ -102,6 +102,12 @@
       <div>
       <h3 class="subhead" id="education" data-zh="教育与荣誉">Education &amp; Honors</h3>
       <div class="entry">
+        <div><h3 data-zh="中国科学技术大学人工智能与数据科学学院">School of Artificial Intelligence and Data Science, USTC</h3>
+        <p data-zh="硕士研究生 · 数据科学实验室">Master’s program · Lab for Data Science</p>
+        <p><span data-zh="导师　">Advisor · </span><a class="inline-link" href="https://joyhuyy1412.github.io/" data-zh="胡心亭教授">Prof. Xinting Hu</a></p></div>
+        <span class="date" data-zh="推免录取">Incoming</span>
+      </div>
+      <div class="entry">
         <div><h3 data-zh="中国科学技术大学">University of Science and Technology of China</h3>
         <p data-zh="人工智能专业理学学士（在读） · 中国合肥">B.S. in Artificial Intelligence · Hefei, China</p>
         <p data-zh="GPA：3.73 / 4.3 · 专业排名：17 / 86">GPA: 3.73 / 4.3 · Major rank: 17 / 86</p></div>
@@ -111,22 +117,26 @@
       </div>
       <div>
       <h3 class="subhead" data-zh="科研经历">Research Experience</h3>
-      <article class="entry" id="tcm">
-        <div><h3 data-zh="大语言模型的中医药推理能力评测">Evaluating LLM Reasoning in Traditional Chinese Medicine</h3>
-          <p data-zh="科研助理 · 中国科学技术大学">Research Assistant · USTC</p>
-          <p data-zh="评测回答的推理过程与事实准确性，探索领域评测框架及检索增强生成（RAG）方法。">Evaluating reasoning and factual accuracy in model answers and exploring domain-specific evaluation frameworks and retrieval-augmented generation (RAG).</p></div>
-        <span class="date" data-zh="2026 年初 – 至今">Early 2026 – Present</span>
+      <article class="entry" id="opd">
+        <div><h3 data-zh="数学推理与智能体任务中的 OPD">On-policy distillation for math and agents</h3>
+        <p data-zh="在数学推理中，我比较全量蒸馏与选择部分 token 蒸馏的效果。在 ALFWorld 中，我考察当教师和学生处于不同任务阶段时，教师的反馈是否仍然可靠。">I compare supervising every token in a math solution with supervising only selected tokens. In ALFWorld, I test whether teacher feedback remains reliable when the teacher and student are at different stages of a task.</p></div>
+        <span class="date" data-zh="进行中">Ongoing</span>
+      </article>
+      <article class="entry" id="auto-research">
+        <div><h3 data-zh="科研智能体的实验设计与评估">Experiment design and evaluation for research agents</h3>
+        <p data-zh="我在探索如何评估科研智能体筛选假设、设计对照实验的能力，尤其关注实验结果与预期不符时，智能体会如何调整下一步计划。">I explore how to evaluate the hypotheses and experimental controls that research agents choose. I’m especially interested in how agents change their plans when results contradict their predictions.</p></div>
+        <span class="date" data-zh="进行中">Ongoing</span>
       </article>
       <article class="entry">
         <div><h3><a class="inline-link" href="#fairness" data-zh="科研诚信 AI 的语言公平性审计">Auditing Linguistic Fairness in AI for Research Integrity</a></h3>
         <p data-zh="共同第一作者 · 中国科学技术大学">Co-first Author · USTC</p></div>
         <span class="date" data-zh="2026 年 1 月 – 3 月">Jan – Mar 2026</span>
       </article>
-      <article class="entry" id="imaging">
-        <div><h3 data-zh="医学图像生成与统计分析">Medical Image Generation and Statistical Analysis</h3>
-        <p data-zh="核心开发者 · 中国科学技术大学">Core Developer · USTC</p>
-        <p data-zh="搭建并训练 pix2pix 生成对抗网络，用于癌症图像翻译。清洗与分析医学数据，研究脑区体积与各向异性分数（FA）的相关性。">Built and trained a pix2pix GAN for cancer image translation. Cleaned and analyzed medical data to study correlations between brain region volume and fractional anisotropy (FA).</p></div>
-        <span class="date" data-zh="2025 年 7 月 – 9 月">Jul – Sep 2025</span>
+      <article class="entry" id="medical">
+        <div><h3 data-zh="医学语言模型评测与影像分析">Medical language models and imaging</h3>
+        <p id="tcm" data-zh="在中国科学技术大学担任科研助理，评测大语言模型在中医药任务中的推理能力与事实准确性。">At USTC, I studied how accurately language models reason about traditional Chinese medicine.</p>
+        <p id="imaging" data-zh="此前，我用 pix2pix 进行癌症图像翻译，并分析脑区体积与各向异性分数的关系。">Earlier, I used pix2pix for cancer image translation and studied how brain region volumes relate to fractional anisotropy.</p></div>
+        <span class="date" data-zh="2025–2026 年">2025–2026</span>
       </article>
       </div>
       </div>
